@@ -19,7 +19,7 @@ Now it was my job to figure out: what drives and intrigues them, their backgroun
 
 ## What a CV doesn't tell you
 
-Prior to each interview I would skim the candidate's CV; after repeating this countless times I started to calibrate and got a good sense of what makes a strong fellow. Now, it's impossible for me or anyone to remove biases, the best we can do is hope to remain impartial. But, whenever I would see a masters graduate or PhD student from an established university, I couldn't help but believe that their ML knowledge would be faultless.
+Prior to each interview I would skim the candidate's CV; after repeating this countless times I started to calibrate and got a good sense of what makes a strong fellow. Now, it's impossible for me or anyone to remove biases, the best we can do is hope to remain impartial. But, whenever I would see a masters graduate or PhD student from an established university, I assumed that their ML knowledge would be faultless.
 
 This was more often than not the case, although it's worth mentioning that in a few rare cases, candidates with ML/DS related projects on their CV didn't have the faintest idea of how their model worked. This was a major red billboard. Usually I would let this boil down to nerves and I've been there (many times). That being said you should always be able to reason from first principles (especially if you have a maths background). I gave the candidates many opportunities to demonstrate their knowledge without interfering (aside from when I painfully had no other choice but to continue on).
 
@@ -51,7 +51,7 @@ Of course everyone has to sneak in LLMs somehow into the conversation in the hop
 
 ## Final thoughts
 
-Overall, the interview guide was well structured and the questions were well curated, aimed at figuring out which candidates had put serious effort and thought into leaving academia. The missing piece was arguably gauging the role of AI in their daily workflows. I couldn't help but go off-script at times, curious to learn about the effect of AI on their day to day studies, research, development practices etc. I didn't get much back in return, just the usual speed gains and productivity boost most people swear by.
+Overall, the interview guide was well structured and the questions were well curated, aimed at figuring out which candidates had put serious effort and thought into leaving academia. The missing piece was arguably gauging the role of AI in their daily workflows. I went off-script at times, curious to learn about the effect of AI on their day to day studies, research, development practices etc. I didn't get much back in return, just the usual speed gains and productivity boost most people swear by.
 
 It's incredibly easy for me to sit here on my high horse and provide critique and decide who's good enough and who isn't. So the question arises: would I have passed my own bar? Could I have explained XGBoost cold? The answer is yes, I believe I could. Around the time I interviewed for the fellowship, GPT was the dominant LLM in the arena and its capabilities were a small fraction of what LLMs can now do. I can recall two years ago just about trusting chatGPT to fix isolated Python functions here and there (by painfully copying and pasting numerous times). Yet, I would still turn to LLMs, iteratively refining my theoretical knowledge and solidifying my main talking points.
 
