@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Honey from '../Honey.astro';
+import mac from '../../assets/blog/tea-spill-backups/dissassembled_mac.jpeg';
+---
+
+<Image src={mac} alt="" width={1000} loading="eager" />
+<div class="honey"><Honey>HONEY</Honey></div>
+
+<style>
+  .honey {
+    position: absolute;
+    top: 142px;
+    left: 24px;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    transform: scale(3.5);
+    transform-origin: top left;
+  }
+</style>

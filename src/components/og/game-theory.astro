@@ -1,0 +1,75 @@
+---
+// Split or steal with £100 in the pot, as in the post: what each player leaves with.
+const actions = ['Split', 'Steal'];
+const payoffs = [
+  [[50, 50], [0, 100]],
+  [[100, 0], [0, 0]],
+];
+---
+
+<div class="game">
+  <span></span>
+  {actions.map((action) => <span class="action">{action}</span>)}
+  {payoffs.map((row, r) => (
+    <>
+      <span class="action side">{actions[r]}</span>
+      {row.map(([nick, ibrahim], c) => (
+        <span class:list={['cell', { trap: r === 1 && c === 1 }]}>
+          <b>£{nick}</b>
+          <b>£{ibrahim}</b>
+        </span>
+      ))}
+    </>
+  ))}
+</div>
+
+<style>
+  .game {
+    display: grid;
+    grid-template-rows: 44px 1fr 1fr;
+    grid-template-columns: 40px 1fr 1fr;
+    gap: 14px;
+    height: 100%;
+    padding: 72px 48px 86px 28px;
+    font-family: var(--font-mono);
+    color: #f5f0e8;
+    background: #2c2418;
+  }
+
+  .action {
+    align-self: center;
+    font-size: 26px;
+    text-align: center;
+  }
+
+  .side {
+    justify-self: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 20px;
+    font-family: var(--font-serif);
+    font-size: 50px;
+    line-height: 1;
+    background: #43382a;
+    border-radius: 10px;
+  }
+
+  .cell b:last-child {
+    align-self: flex-end;
+    color: #e9a273;
+  }
+
+  .trap {
+    background: #c4602a;
+  }
+
+  .trap b:last-child {
+    color: #f5f0e8;
+  }
+</style>

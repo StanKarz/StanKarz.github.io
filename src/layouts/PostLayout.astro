@@ -11,12 +11,13 @@ interface Props {
   description: string;
   pubDate: Date;
   updatedDate?: Date;
+  ogImage?: string;
 }
 
-const { title, description, pubDate, updatedDate } = Astro.props;
+const { title, description, pubDate, updatedDate, ogImage } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} articleDate={pubDate.toISOString()}>
+<BaseLayout title={title} description={description} ogImage={ogImage} articleDate={pubDate.toISOString()}>
   <article class={styles.article}>
     <header class={styles.header}>
       <h1 class={styles.title}>{title}</h1>
