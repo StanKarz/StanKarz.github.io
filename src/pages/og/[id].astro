@@ -1,6 +1,6 @@
 ---
-// The 1200×630 card that shows when a post is shared. Only exists in the dev server:
-// scripts/og_images.py photographs each card into src/assets/og/, and posts link to those files.
+// The 1200×630 picture that shows when a post is shared. Only exists in the dev server:
+// scripts/og_images.py photographs each one into src/assets/og/, and posts link to those files.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../types/components';
@@ -16,24 +16,24 @@ export async function getStaticPaths() {
 const { id } = Astro.params;
 const { title } = Astro.props;
 
-// A post's picture is optional: src/components/og/<post id>.astro. Without one, the title gets the whole card.
+// One picture fills the card: src/components/og/<post id>.astro. Without one, it shows the title instead.
 const pictures = import.meta.glob<{ default: any }>('../../components/og/*.astro', { eager: true });
 const Picture = pictures[`../../components/og/${id}.astro`]?.default;
 ---
 
 <BaseLayout title={title} description={title} bare>
   <div class="card" data-card>
-    <div class="words">
-      <h1 class:list={{ alone: !Picture }}>{title.replaceAll("'", '’')}</h1>
-      <p><span class="bar"></span>{id === 'default' ? SITE.description : SITE.title}</p>
-    </div>
-    {Picture && <div class="picture"><Picture /></div>}
+    {Picture ? <Picture /> : (
+      <div class="words">
+        <h1>{title.replaceAll("'", '’')}</h1>
+        <p><span class="bar"></span>{id === 'default' ? SITE.description : SITE.title}</p>
+      </div>
+    )}
   </div>
 </BaseLayout>
 
 <style>
   .card {
-    display: flex;
     width: 1200px;
     height: 630px;
     overflow: hidden;
@@ -43,23 +43,19 @@ const Picture = pictures[`../../components/og/${id}.astro`]?.default;
 
   .words {
     display: flex;
-    flex: 1;
     flex-direction: column;
     justify-content: space-between;
-    padding: 72px 56px 64px 72px;
+    height: 100%;
+    padding: 72px 72px 64px;
   }
 
   h1 {
     font-family: var(--font-serif);
-    font-size: 62px;
+    font-size: 84px;
     font-weight: 700;
     line-height: 1.14;
     letter-spacing: -0.015em;
     text-wrap: balance;
-  }
-
-  h1.alone {
-    font-size: 84px;
   }
 
   p {
@@ -78,13 +74,7 @@ const Picture = pictures[`../../components/og/${id}.astro`]?.default;
     border-radius: 3px;
   }
 
-  .picture {
-    position: relative;
-    flex: 0 0 480px;
-    overflow: hidden;
-  }
-
-  .picture :global(img) {
+  .card > :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;

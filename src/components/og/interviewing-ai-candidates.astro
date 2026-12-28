@@ -1,22 +1,22 @@
 ---
 // Fifty interviews as tally marks, over the two chairs the post is about.
-const groups = Array.from({ length: 10 }, (_, i) => ({ x: 62 + (i % 5) * 76, y: 92 + Math.floor(i / 5) * 92 }));
+const groups = Array.from({ length: 10 }, (_, i) => ({ x: 128 + i * 98, turn: [0, -2, 2, -1, 1][i % 5] }));
 ---
 
-<svg viewBox="0 0 480 630" width="480" height="630" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="480" height="630" fill="#2c2418"></rect>
-  <g stroke="#f5f0e8" stroke-width="5">
-    {groups.map(({ x, y }, i) => (
-      <g transform={`translate(${x} ${y}) rotate(${[0, -2, 2, -1, 1][i % 5]})`}>
-        <path d="M0 0L-1 58M13 1L13 57M26 -1L25 58M39 1L40 57" />
-        <path d="M-9 48L49 10" stroke="#e07c3e" />
+<svg viewBox="0 0 1200 630" width="1200" height="630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="1200" height="630" fill="#2c2418"></rect>
+  <path d="M0 540H1200V630H0Z" fill="#43382a"></path>
+  <g stroke="#f5f0e8" stroke-width="6.5">
+    {groups.map(({ x, turn }) => (
+      <g transform={`translate(${x} 88) rotate(${turn})`}>
+        <path d="M0 0L-1 74M17 1L17 73M34 -1L33 74M51 1L52 73" />
+        <path d="M-12 62L64 12" stroke="#e07c3e" />
       </g>
     ))}
   </g>
-  <path d="M0 548H480V630H0Z" fill="#43382a"></path>
-  <g id="chair" stroke="#e8e0d4" stroke-width="11">
-    <path d="M66 348L78 452H150M78 452L68 548M150 452L156 548"></path>
+  <g id="chair" stroke="#e8e0d4" stroke-width="15">
+    <path d="M362 270L380 414H482M380 414L366 540M482 414L490 540"></path>
   </g>
-  <use href="#chair" transform="translate(480 0) scale(-1 1)"></use>
-  <path d="M186 430H294M240 430V548M212 548H268" stroke="#e07c3e" stroke-width="11"></path>
+  <use href="#chair" transform="translate(1200 0) scale(-1 1)"></use>
+  <path d="M524 384H676M600 384V540M560 540H640" stroke="#e07c3e" stroke-width="15"></path>
 </svg>
