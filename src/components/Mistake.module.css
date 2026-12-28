@@ -1,0 +1,14 @@
+.mistake {
+  --red: #b3261e;
+
+  font-weight: 700;
+  color: var(--red);
+  white-space: nowrap;
+  text-decoration: underline wavy 1.5px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.2em;
+}
+
+:global([data-theme='dark']) .mistake {
+  --red: #ff6f66;
+}

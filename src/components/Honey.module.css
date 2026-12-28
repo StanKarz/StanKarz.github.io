@@ -1,0 +1,92 @@
+.honey {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Everything in here melts together, so the drips grow out of the letters. */
+.goo {
+  position: relative;
+  display: inline-block;
+  color: #e09a18;
+  filter: url('#honey-goo');
+}
+
+.word {
+  font-size: 1.9em;
+  font-weight: 700;
+  -webkit-text-stroke: 1.4px currentcolor;
+}
+
+/* Hangs from the last two letters into the gap below. */
+.drips {
+  position: absolute;
+  top: 78%;
+  left: 0;
+  width: 100%;
+  fill: currentcolor;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Room for the longest drip before the next paragraph. */
+:global(p):has(> .honey) {
+  margin-bottom: 5rem;
+}
+
+.short,
+.long {
+  animation: ooze 11s ease-in-out infinite;
+}
+
+.long {
+  animation-duration: 14s;
+  animation-delay: -3s;
+}
+
+/* Slides down the long strand, then lets go. */
+.bead {
+  animation: slide 7s cubic-bezier(0.6, 0, 0.9, 0.5) infinite;
+}
+
+@keyframes ooze {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes slide {
+  0%,
+  10% {
+    transform: translateY(0);
+  }
+  82% {
+    transform: translateY(104px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .short,
+  .long {
+    animation: none;
+  }
+
+  .bead {
+    display: none;
+  }
+}

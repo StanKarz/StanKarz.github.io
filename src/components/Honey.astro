@@ -1,0 +1,37 @@
+---
+import styles from './Honey.module.css';
+---
+
+{/* A word made of honey, dripping off its last two letters: <Honey>HONEY</Honey>. Best on a short word in capitals. */}
+<span class={styles.honey}><svg class={styles.filter} aria-hidden="true" focusable="false">
+  <filter id="honey-goo" x="-8%" y="-30%" width="116%" height="420%" color-interpolation-filters="sRGB">
+    {/* Blur, then sharpen the edge again: corners round off and anything close by runs together. */}
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.15" />
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo" />
+    {/* Light shines through from below, the way it does in real honey. */}
+    <feGaussianBlur in="goo" stdDeviation="1.5" result="height" />
+    <feDiffuseLighting in="height" surfaceScale="3.2" diffuseConstant="1" lighting-color="#fff">
+      <feDistantLight azimuth="70" elevation="45" />
+    </feDiffuseLighting>
+    {/* Deep amber where it's thick, gold where the light comes through. */}
+    <feComponentTransfer result="body">
+      <feFuncR type="table" tableValues="0.35 0.54 0.72 0.85 0.96" />
+      <feFuncG type="table" tableValues="0.13 0.25 0.38 0.54 0.79" />
+      <feFuncB type="table" tableValues="0.01 0.02 0.04 0.08 0.27" />
+    </feComponentTransfer>
+    <feComposite in="body" in2="goo" operator="in" result="amber" />
+    {/* Small, hard highlights from above make it look wet. */}
+    <feSpecularLighting in="height" surfaceScale="4" specularConstant="1.3" specularExponent="40" lighting-color="#fffaf0">
+      <feDistantLight azimuth="250" elevation="48" />
+    </feSpecularLighting>
+    <feComposite in2="goo" operator="in" result="gloss" />
+    <feMerge>
+      <feMergeNode in="amber" />
+      <feMergeNode in="gloss" />
+    </feMerge>
+  </filter>
+</svg><span class={styles.goo}><span class={styles.word}><slot /></span><svg class={styles.drips} viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+  <path class={styles.short} d="M127 -6H157C147 4 146 12 145 24C144.5 30 147.5 33 147.5 37.5A5.5 6 0 0 1 136.5 37.5C136.5 33 139.5 30 139 24C138 12 137 4 127 -6Z" />
+  <path class={styles.long} d="M165 -8H193C184 4 183 16 182 36L181 104C181 109 184.5 111 184.5 116.5A6 7 0 0 1 172.5 116.5C172.5 111 176.5 109 176.5 104L175.5 36C174.5 16 174 4 165 -8Z" />
+  <ellipse class={styles.bead} cx="178.5" cy="6" rx="6" ry="8" />
+</svg></span></span>

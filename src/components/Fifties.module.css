@@ -1,0 +1,62 @@
+/* Counts the notes that have landed. Without support for this, the whole pile just shows. */
+@property --landed {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 99;
+}
+
+.pile {
+  display: inline-block;
+  width: 70px;
+  height: 59px;
+  /* Uses up the gaps between lines, without touching the words. */
+  margin: -9px -2px -6px;
+  vertical-align: middle;
+  overflow: visible;
+}
+
+.all {
+  animation:
+    land 7s linear infinite,
+    clear 7s linear infinite;
+}
+
+.note {
+  --drop: clamp(0, var(--landed) - var(--i), 1);
+
+  opacity: var(--drop);
+  transform: translateY(calc((1 - var(--drop)) * -18px));
+}
+
+.value {
+  font: 700 12.5px var(--font-serif);
+  text-anchor: middle;
+  fill: #6f1730;
+}
+
+@keyframes land {
+  0% {
+    --landed: 0;
+  }
+  45%,
+  100% {
+    --landed: 7;
+  }
+}
+
+@keyframes clear {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .all {
+    animation: none;
+  }
+}

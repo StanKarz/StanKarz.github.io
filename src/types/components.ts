@@ -53,5 +53,5 @@ export const SITE: SiteConfig = {
 };
 
 export interface PhotoGridProps {
-  photos: { src: ImageMetadata; alt: string }[];
+  photos: { src: ImageMetadata; alt: string; caption?: string }[];
 }

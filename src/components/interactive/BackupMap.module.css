@@ -1,0 +1,324 @@
+.wrapper {
+  margin: var(--space-2xl) 0;
+  padding: var(--space-lg);
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+/* The house */
+.map {
+  width: 100%;
+  height: auto;
+}
+
+.map text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-anchor: middle;
+  fill: var(--color-text);
+}
+
+.map .start {
+  text-anchor: start;
+}
+
+.roof {
+  /* Darkened the same way in both themes, so it doesn't glare in the dark one. */
+  fill: color-mix(in srgb, var(--color-accent) 72%, #2c2418);
+}
+
+.room {
+  fill: var(--color-bg);
+}
+
+.cellar {
+  fill: var(--color-border);
+}
+
+.line,
+.antenna,
+.cable,
+.route,
+.tea {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* The devices */
+.device {
+  transition: opacity 0.3s ease;
+}
+
+.dim {
+  opacity: 0.3;
+}
+
+.solid {
+  fill: var(--color-text);
+}
+
+.antenna,
+.cable {
+  stroke: var(--color-text);
+}
+
+.screen {
+  fill: var(--color-bg);
+}
+
+.file,
+.track {
+  fill: color-mix(in srgb, var(--color-text-muted) 45%, var(--color-bg));
+}
+
+.changed,
+.packet,
+.fill,
+.light {
+  fill: var(--color-accent);
+}
+
+.packet {
+  stroke: var(--color-bg);
+  stroke-width: 1;
+}
+
+.board {
+  fill: #4f7a4a;
+}
+
+.chip {
+  fill: #1f2e1d;
+}
+
+.card {
+  fill: var(--color-text-muted);
+}
+
+.map .small {
+  font-size: 11px;
+}
+
+.port {
+  fill: #c9c4ba;
+}
+
+.fill {
+  transition: width 0.8s ease;
+}
+
+.route {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+}
+
+/* A week of backups ticking itself off in the attic */
+.day circle {
+  fill: var(--color-accent);
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+}
+
+.map .day text {
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--color-bg);
+}
+
+.day {
+  animation: tick 0.4s ease-out both;
+}
+
+@keyframes tick {
+  from {
+    opacity: 0.25;
+    transform: translateY(5px);
+  }
+}
+
+/* The next spill, and everything coming back */
+.tea {
+  stroke: #d98a10;
+  stroke-width: 6;
+}
+
+.puddle {
+  fill: #d98a10;
+  opacity: 0.92;
+}
+
+.flask {
+  fill: var(--color-accent);
+}
+
+.neck {
+  fill: var(--color-text);
+}
+
+.spill {
+  animation: clear 0.8s ease-in both;
+}
+
+@keyframes clear {
+  to {
+    opacity: 0;
+  }
+}
+
+.restored {
+  fill: var(--color-accent);
+  animation: arrive 0.4s ease-out both;
+}
+
+.late {
+  animation: arrive 0.4s linear both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.plugIn {
+  animation: plug-in 0.6s ease-out;
+}
+
+@keyframes plug-in {
+  from {
+    transform: translateX(16px);
+  }
+}
+
+/* The controls */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.controls button {
+  min-width: 7rem;
+  min-height: 2.75rem;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.controls button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The steps, written in the post */
+.steps {
+  margin-top: var(--space-md);
+}
+
+.steps ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  margin: 0;
+  padding: var(--space-sm) 0 var(--space-sm) 2.75rem;
+  counter-increment: step;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.steps li:hover,
+.steps li[data-current] {
+  color: var(--color-text);
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  width: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.75rem;
+  text-align: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.steps li[data-current]::before {
+  font-weight: 700;
+  color: var(--color-bg);
+  background: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: var(--space-md);
+  }
+
+  /* The picture shrinks with the screen, so its labels grow to stay readable. */
+  .map text {
+    font-size: 18px;
+  }
+
+  .map .small {
+    font-size: 14px;
+  }
+
+  .controls button {
+    min-width: 5.5rem;
+  }
+}
+
+/* The smallest phones: let the buttons shrink so the row fits the card. */
+@media (max-width: 374px) {
+  .controls {
+    gap: var(--space-xs);
+  }
+
+  .controls button {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device,
+  .fill,
+  .steps li,
+  .steps li::before {
+    transition: none;
+  }
+
+  .day,
+  .restored {
+    animation: none;
+  }
+}

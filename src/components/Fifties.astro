@@ -1,0 +1,57 @@
+---
+import styles from './Fifties.module.css';
+
+// Seven notes make £350, each turned a little so the pile looks dropped. The animation counts to seven too.
+const notes = [0, -4, 3, -2, 4, -3, 1].map((turn, i) => ({ i, y: 60 - i * 4.6, tilt: `scale(1 0.6) rotate(${-19 + turn})` }));
+---
+
+{/* A pile of £50 notes that builds up one by one, small enough to sit in a sentence: <Fifties />. */}
+<svg class={styles.pile} viewBox="0 0 104 88" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="fifty-print" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf4a66" />
+      <stop offset="1" stop-color="#a8243f" />
+    </linearGradient>
+    <linearGradient id="fifty-foil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef1f0" />
+      <stop offset="0.5" stop-color="#b9c0be" />
+      <stop offset="1" stop-color="#e2e6e4" />
+    </linearGradient>
+    {/* The back of the note, the side with Alan Turing. */}
+    <g id="fifty">
+      <rect x="-45" y="-24" width="90" height="48" rx="1.5" fill="#fbf5ee" stroke="#b39a92" stroke-width="0.7" />
+      <rect x="-42.5" y="-21.5" width="51" height="43" fill="url(#fifty-print)" />
+      <path d="M-2 -21.5H8.5V0H-2Z" fill="#b5dcc8" />
+      <path d="M-42.5 5C-32 5 -29 13 -14 14V21.5H-42.5Z" fill="#eaa9b3" />
+      <path d="M-42.5 5C-32 5 -29 13 -14 14" fill="none" stroke="#fbf5ee" stroke-width="1.4" />
+      <path d="M-39 -17H-17" stroke="#fbe3e2" stroke-width="3" stroke-dasharray="4 1 6 1.5" />
+      <path d="M-39 -10H-18M-39 -5.5H-18M-39 -1H-19" stroke="#f0b4bd" stroke-width="1.3" stroke-dasharray="3 1.5 5 2" />
+      <path d="M-21 21.5C-20 12 -14 10 -8 8H1C6 10 8 12 8.5 15V21.5Z" fill="#6f1730" />
+      <path d="M-8.5 7L-3.5 15L1.5 7Z" fill="#fbf5ee" />
+      <path d="M-4.5 9H-2.5L-2 21.5H-5Z" fill="#4a0f22" />
+      <path d="M-11 -9C-11 -17 4 -17 4 -9C4 0 1 8.5 -3.5 8.5C-8 8.5 -11 0 -11 -9Z" fill="#f6d3c8" />
+      <path d="M0 -13C5 -10 3.5 1 -2 8.400C2 7 4.5 -1 4.5 -9Z" fill="#dd9a98" />
+      <path d="M-12 -7C-14 -19 -6 -21 -2 -20.5C5 -20.5 7 -14 5 -6C4 -10 3 -12 1 -13.5C-3 -12.5 -8 -13 -10 -14C-11 -12 -11.5 -10 -12 -7Z" fill="#3f0e1f" />
+      <path d="M-9 -6.5H-5.5M-1.5 -6.5H2M-6 3H-1" stroke="#5c1830" stroke-width="1.5" />
+      <rect x="13" y="-24" width="8.5" height="48" fill="url(#fifty-foil)" />
+      <circle cx="17.2" cy="-16" r="3.6" fill="#b8304c" />
+      <ellipse cx="28" cy="4" rx="5.5" ry="7" fill="#d3d8d6" stroke="#8b9391" stroke-width="1.2" />
+      <ellipse cx="17.2" cy="4" rx="6.8" ry="11" fill="#c3cac7" stroke="#5c1830" stroke-width="2.6" />
+      <path d="M17.2 -2V10" stroke="#7d8683" stroke-width="3" />
+      <text x="33.5" y="-9" class={styles.value}>£50</text>
+      <path d="M37 2h.1M41 6h.1M36 12h.1M41 14h.1M31 15h.1M26 17h.1" stroke="#d9a92f" stroke-width="2" stroke-linecap="round" />
+    </g>
+    {/* What shows of a note from the side: the paper's edge and the shadow under it. */}
+    <g id="fifty-edge">
+      <rect x="-45" y="-24" width="90" height="48" rx="1.5" fill="#dcc8bd" stroke="#8d6f68" stroke-width="0.9" />
+    </g>
+  </defs>
+  <g class={styles.all}>
+    {notes.map(({ i, y, tilt }) => (
+      <g class={styles.note} style={`--i: ${i}`}>
+        <use href="#fifty-edge" transform={`translate(52 ${y + 3}) ${tilt}`} />
+        <use href="#fifty" transform={`translate(52 ${y}) ${tilt}`} />
+      </g>
+    ))}
+  </g>
+</svg>

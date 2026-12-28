@@ -1,0 +1,115 @@
+---
+title: "Hacking my own data backup after spilling tea on my MacBook"
+description: "How a flask of tea and honey cost me a few months of work and forced me to rethink how I back up my data."
+pubDate: 2026-12-28
+draft: false
+---
+
+import Mistake from '../../components/Mistake.astro';
+import Honey from '../../components/Honey.astro';
+import Fifties from '../../components/Fifties.astro';
+import BackupMap from '../../components/interactive/BackupMap.tsx';
+import CaseFile from '../../components/CaseFile.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import dissassembled_mac_jpeg from '../../assets/blog/tea-spill-backups/dissassembled_mac.jpeg';
+import clean_mac_2_jpeg from '../../assets/blog/tea-spill-backups/clean_mac_2.jpeg';
+import pi_caseless_jpeg from '../../assets/blog/tea-spill-backups/pi_caseless.jpeg';
+import pi_final_setup_jpeg from '../../assets/blog/tea-spill-backups/pi_final_setup.jpeg';
+
+## The Incident
+
+Late Friday afternoon somewhere in London: focused on my Claude's most recent razzmatazz output in the terminal, jazz playing in the background. I reach for my open tea flask filled to the brim with sweet (and sticky) honey without averting my gaze (<Mistake>mistake 1</Mistake>).
+
+Next thing I can remember is my entire keyboard soaked in tea residue. At this point I'm perplexed as to how I even managed to knock over the flask. I pat the keyboard dry with the finest paper towels. Bizarrely enough, I continue working as if nothing happened (<Mistake>mistake 2</Mistake>). Andddd then the music cut off followed by a blank screen. I remained composed. I've been here before (this isn't my first spillage, although the first one was a few drops of water). I quickly flipped my MacBook over into the tent position and hoped gravity would save me.
+
+While I was waiting, I found that over half the liquid was missing from the flask. It then occurred to me that most of it was likely still inside the MacBook. Sooo... I did what any rational person would do and started watching MacBook disassembly videos with my electric screwdriver, tweezers and pry tool on hand (<Mistake>mistake 3</Mistake>).
+
+I stopped taking things apart once I noticed Apple **really** didn't want people meddling inside these machines. Once I disconnected the battery, I reached my limit. The strong adhesive deterred me from going any further to avoid the risk of puncturing it and starting a mini fire. I couldn't resist cleaning it up a little though. The sheer amount of dust and debris collected inside was driving me crazy.
+
+<PhotoGrid photos={[
+  { src: dissassembled_mac_jpeg, alt: "The MacBook with its back off, droplets of tea across the batteries and logic board", caption: "The inside of my Mac immediately post spillage" },
+  { src: clean_mac_2_jpeg, alt: "The MacBook open and clean, with its trackpad, a screwdriver and a toothbrush on the mat in front of it", caption: "After cleaning and disassembling" },
+]} />
+
+My masterplan was to let it all air dry for 48 hours, power it back on and, if the liquid had drained away from all my components, it'd be good as new. Oh how I wish it was that simple, oh how I wish it was water instead of TEA WITH A SILLY AMOUNT OF VISCOUS <Honey>HONEY</Honey>.
+
+I reconnected the battery, reassembled all the parts by watching the YouTube videos in reverse and then the moment of truth arrived. I attempted to power on the machine I spend over 12 hours a day on, to no avail. "Houston, we have a problem".
+
+Maybe the battery was just dead? I plugged in the MagSafe charger, waited a few seconds and saw an amber light flashing. "Claude... we might have lift off" are the exact words I sent to my agent. Claude was certain that my data was safe. With some extra googling or Gemini AI overviewing, the sign was negative: I had a charging or power-delivery fault.
+
+I finally relented and took it to a MacBook emergency repair store. Two days squandered waiting around (<Mistake>mistake 4</Mistake>).
+
+## The Repair
+
+The initial diagnosis was a power surge to the board and a burnt USB-C port, and later on they found corroded parts on the logic board. Ouch, much worse than I anticipated. After a week of going back and forth with the repair guys, I conceded my data[^1] would be gone forever due to corrupted and corroded NAND chips.[^2] Which is where your operating system, apps, photos and files are stored.
+
+This wouldn't have been a huge issue, IF only I'd developed healthy backup habits (<Mistake>mistake 5</Mistake>). I plugged in the old reliable Time Machine drive. Surprise surprise, my last backup was in August (96 days ago...) with a total of six backups in two years. I shrugged it off. It could've been worse (my longest backup gap was 247 days so 5 months worse, to be precise).
+
+The repair cost me three hundred and fifty Great British pounds, <Fifties /> which is not as much as £2.5k for a new MacBook. I took this humble L and started plotting how I would bounce back and never let this happen again (the loss of data, not the tea spillage, can't guarantee the latter).
+
+I admit I was lazy. All I had to do was dig out the drive, plug it in, wait and then unplug it whenever the backup concluded. Once a week would be good enough, but that was too much to ask. What I needed was a system for REGULAR backups, a lazy-proof, automated and frictionless solution, if you will.
+
+## The Aftermath
+
+Now, with the repair in progress, I turned to my trusted fellow Claudicus Opus, Fifth of His Name.
+
+We brainstormed for a couple of hours, by which I mean I refined my prompts and questions while Claude figured out the best home hacky backup setup. My other options included:
+
+- Spend £300+ on a two-drive Synology setup
+- Subscribe to iCloud or some other data cloud provider
+
+I opted for the self-hosted solution, one where I was fully in control and retained full ownership with no monthly subscription.
+
+This is where the Raspberry Pi comes in...
+
+<PhotoGrid photos={[
+  { src: pi_caseless_jpeg, alt: "A bare Raspberry Pi 5 on a cutting mat: a green circuit board with chips, a small heatsink and USB, HDMI and network ports", caption: "Caseless Pi" },
+  { src: pi_final_setup_jpeg, alt: "The Raspberry Pi in its red and white case, sitting on top of the hard drive on a wooden headboard", caption: "In its case, sitting on the hard drive" },
+]} />
+
+## The new and improved setup
+
+The idea was simple:
+
+<BackupMap client:visible>
+
+1. Connect a hard drive to the Pi
+2. Once a day the Mac sends only the changes over Wi-Fi to the router
+3. The router passes the data straight to the Pi and keeps none of it
+4. The Pi writes it to the hard drive; its own memory card only holds its system, never the backup itself
+5. Now the hard drive gets a daily copy of *only* the changes, with no reminders and nothing to plug in
+6. Next time I spill something, I can restore from the last 24hr snapshot
+
+</BackupMap>
+
+## Rehearsal / Dry Run
+
+The Pi would run Samba, software that lets a Mac see the Pi's drive as a Time Machine disk over the network. However, early releases of version 4.22 broke Time Machine, and 4.22 is what the Pi would get. I couldn't find an instance of someone running macOS Golden Gate with this version. Enter Operation Pretend Pi.
+
+<CaseFile title="Operation Pretend Pi" stamp="Top secret">
+
+- *The target* Time Machine on macOS Golden Gate, with a version of Samba nobody has vouched for
+- *The disguise* A virtual machine[^3] using a tool called Lima
+- *The cover story* Same operating system (Debian), same Samba version (4.22.11), same type of processor and 2GB of memory (the Pi's RAM)
+- *The inside man* Claude
+- *The job* Write 1GB of data, read it back, restart the VM and then run a real backup of a few directories (8.1GB)
+
+</CaseFile>
+
+The first run was promising, until it failed... The second backup started half a second too soon. The Mac was still disconnecting from the first one, so it cancelled the subsequent process.
+
+With the script left waiting in between, the second attempt was smoother. 8.1GB copied over in two minutes, followed by 21 seconds for the changes. Real Wi-Fi would be slower. Essentially, this was the confirmation I was looking for. All the files I checked matched and both versions of a test file came back. That being said, there were a few limitations:
+
+- The Pi's own Wi-Fi (pretty slow at around 12MB/s), USB ports and hard drive
+- Encrypted backups, since the trial wasn't encrypted and I didn't test this
+
+## The real deal
+
+Nonetheless, I was pretty happy with the test results. At the core, I backed up some files to an external drive and recovered them with no fuss. I couldn't ask for much more. The first proper run commenced: 134GB, encrypted, a total of 7 hours and 13 minutes. It was 3am and progress was slow (as expected for the first run[^4]): 28% backed up. I yawned and instinctively closed my MacBook (D'oh!), forgetting that for this process to work, my Mac had to be ON the entire time (I opened it again and it resumed).
+
+The next morning, I logged in and found the backup was complete (finishing around 6am). I ran some more tests, specifically restoring files from the last snapshot and comparing with the current version. Everything checked out. I enlisted Claude to perform a few extra due diligence checks and... we finally had lift off.
+
+[^1]: Mainly Claude Code sessions, which weren't committed projects yet, a whole bunch of notes, robotics calibration files and more notes. Essentially unfinished ideas which will now never be actualised...
+[^2]: They offered to get me in touch with a lab that specialises in data recovery, but it would cost over £2k, and my unfinished ideas are not worth that much.
+[^3]: Just imagine a computer running within another computer, bringing its own operating system and software and using a small portion of the CPU and memory.
+[^4]: The first backup has to copy EVERYTHING. For me, this was about 2.4 million files. Lots of tiny files take longer to send than a few big ones, and macOS slows Time Machine down on purpose so the Mac stays usable.

@@ -1,0 +1,26 @@
+---
+import styles from './CaseFile.module.css';
+
+interface Props {
+  /** Typed across the top of the page. */
+  title: string;
+  /** Stamped over the corner, e.g. "Top secret". */
+  stamp?: string;
+}
+
+const { title, stamp } = Astro.props;
+---
+
+{/* The plan for a heist, in its folder. Give it a list; start each item with its *label* in italics. */}
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
+<section class={styles.folder} aria-label={title}>
+  <div class={styles.page}>
+    <svg class={styles.clip} viewBox="0 0 20 52" aria-hidden="true">
+      <path d="M5 14V39a5 5 0 0 0 10 0V9a4 4 0 0 0-8 0V36a1.5 1.5 0 0 0 3.5 0V14" />
+    </svg>
+    <p class={styles.title}>{title}</p>
+    {stamp && <span class={styles.stamp} aria-hidden="true">{stamp}</span>}
+    <slot />
+  </div>
+</section>
