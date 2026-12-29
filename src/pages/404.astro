@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tone from '../assets/404/tone.webp';
+---
+
+<BaseLayout title="Page not found" description="Nothing at this address." bare>
+  <div class="page">
+    <div class="words">
+      <h1>404</h1>
+      <p>Nothing at this address.</p>
+      <p><a href="/blog/">back to the blog</a></p>
+    </div>
+    <div class="ground">
+      <div class="scene" role="img" aria-label="A rider and three camels walking past a pyramid">
+        <canvas data-tone={tone.src}></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- One of three prints, never the same one twice running. Inline, so it's chosen before the first paint. -->
+  <script is:inline data-astro-rerun>
+    {
+      let last;
+      try {
+        last = sessionStorage.getItem('last-print');
+      } catch {} // storage can be blocked, and then any print will do
+      const prints = ['linocut', 'grain', 'engraved'].filter((print) => print !== last);
+      const print = prints[Math.floor(Math.random() * prints.length)];
+      document.querySelector('.scene').dataset.print = print;
+      try {
+        sessionStorage.setItem('last-print', print);
+      } catch {}
+    }
+  </script>
+</BaseLayout>
+
+<script>
+  import { startGrain } from '../lib/grain';
+
+  function init() {
+    const scene = document.querySelector<HTMLElement>('.scene[data-print="grain"]');
+    const canvas = scene?.querySelector('canvas');
+    if (!scene || !canvas?.dataset.tone) return;
+    startGrain(canvas, canvas.dataset.tone).catch(() => {
+      scene.dataset.print = 'linocut';
+    });
+    delete canvas.dataset.tone; // started, so the second call below leaves it alone
+  }
+
+  // Straight away on a fresh visit, as page-load waits for the fonts. After that, on each page change.
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    /* A set height, not just a minimum: without one, Chrome measures .ground as zero for the scene. */
+    height: 100dvh;
+    min-height: min-content;
+    overflow: clip;
+  }
+
+  .words {
+    /* The page colour and its soft edge keep the rising lines off the text. */
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    margin: 8dvh 0 0 max(1.5rem, 6.1vw);
+    background: var(--color-bg);
+    box-shadow: 0 0 10px 10px var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 1.5vw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  h1 {
+    margin-bottom: 0.14em;
+    font-family: var(--font-serif);
+    font-size: clamp(5.2rem, 10.5vw, 9.5rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  p + p {
+    margin-top: 0.65em;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Whatever height the words leave free. The scene is measured against it. */
+  .ground {
+    position: relative;
+    container-type: size;
+  }
+
+  .scene {
+    /* As wide as the window, unless that would push the rider (0.22 of the width tall) up into the
+       words or the pyramid (0.42) off the top. */
+    --width: min(100cqw, 100cqh / 0.22, 100dvh / 0.42);
+    --linocut: url('../assets/404/linocut-2880.webp');
+    --engraved: url('../assets/404/engraved-2880.webp');
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--width);
+    aspect-ratio: 1.6;
+    /* When it is narrower than the window, its left edge fades out instead of stopping dead. */
+    --fade: linear-gradient(to right, transparent, #000 min(14%, (100cqw - var(--width)) * 99));
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+
+  /* Each print is a transparent picture used as a stencil, so the ink follows the theme. Chrome before
+     120 only knows the prefixed mask, and would paint solid blocks without it. */
+  .scene::before,
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--plate) 0 0 / 100% 100%;
+    mask: var(--plate) 0 0 / 100% 100%;
+  }
+
+  .scene::before {
+    --plate: url('../assets/404/rays.webp');
+    background: var(--color-text);
+    opacity: 0.8;
+  }
+
+  :global([data-theme='dark']) .scene::before {
+    opacity: 0.6;
+  }
+
+  .scene[data-print='linocut']::after {
+    --plate: var(--linocut);
+    background: var(--color-accent);
+  }
+
+  .scene[data-print='engraved']::after {
+    --plate: var(--engraved);
+    background: var(--color-accent);
+  }
+
+  @media (scripting: none) {
+    .scene::after {
+      --plate: var(--linocut);
+      background: var(--color-accent);
+    }
+  }
+
+  canvas {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: var(--color-accent);
+    image-rendering: pixelated;
+  }
+
+  .scene[data-print='grain'] canvas {
+    display: block;
+  }
+
+  @media (max-width: 700px) {
+    .scene {
+      --linocut: url('../assets/404/linocut-1440.webp');
+      --engraved: url('../assets/404/engraved-1440.webp');
+    }
+  }
+
+  @media (max-height: 500px) {
+    .words {
+      margin-top: 1.5rem;
+    }
+
+    h1 {
+      font-size: 4.5rem;
+    }
+
+    p + p {
+      margin-top: 0.25em;
+    }
+  }
+</style>
