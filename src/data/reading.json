@@ -1,5 +1,41 @@
 [
   {
+    "url": "https://www.yanirnulman.com/humane",
+    "title": "Yanir · Humane",
+    "author": null,
+    "publishedDate": null,
+    "addedDate": "2026-12-29",
+    "thoughts": "Rare insight into the journey of building a hardware AI  device",
+    "rating": 4
+  },
+  {
+    "url": "https://edison-land.github.io/fraude/?lang=en",
+    "title": "Fraude · Anthropic Wall of Shame",
+    "author": null,
+    "publishedDate": null,
+    "addedDate": "2026-12-29",
+    "thoughts": "It's not looking good for Fraude",
+    "rating": 3
+  },
+  {
+    "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+    "title": "Pulling Up the Ladder, Locking Down the Future",
+    "author": "Josh Strange",
+    "publishedDate": "2026-12-27",
+    "addedDate": "2026-12-29",
+    "thoughts": "\"A society with “no crime” is stagnant and headed for demise\"",
+    "rating": 4
+  },
+  {
+    "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
+    "title": "AI in 2050: Three obsessions and a utopia",
+    "author": null,
+    "publishedDate": "2026-12-02",
+    "addedDate": "2026-12-28",
+    "thoughts": "The optimist view on how AI impacts society",
+    "rating": 4
+  },
+  {
     "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
     "title": "We are entering the software singularity",
     "author": null,
